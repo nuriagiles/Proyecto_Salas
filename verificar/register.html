@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RiftLobby - Crear cuenta</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-[#0d081d] bg-[radial-gradient(circle_at_50%_0%,rgba(139,92,246,0.22)_0%,rgba(13,8,29,1)_65%)] flex flex-col items-center justify-center p-4 font-['Plus_Jakarta_Sans',sans-serif] text-slate-100 antialiased">
+
+  <!-- Logo amigable y limpio -->
+  <div class="mb-7 flex flex-col items-center text-center">
+    <div class="flex items-center gap-3 mb-2">
+      <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-violet-600 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-violet-500/30">
+        <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+          <line x1="12" y1="22" x2="12" y2="12"></line>
+          <polyline points="21 7 12 12 3 7"></polyline>
+        </svg>
+      </div>
+      <span class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+        RiftLobby
+      </span>
+    </div>
+    <p class="text-sm text-purple-200/70">
+      Crea salas privadas y juega con tus amigos
+    </p>
+  </div>
+
+  <!-- Tarjeta principal -->
+  <main class="w-full max-w-md bg-[#160f2e]/90 backdrop-blur-md border border-purple-500/20 rounded-3xl shadow-2xl shadow-black/60 p-7 sm:p-9">
+    
+    <div class="mb-6">
+      <h1 class="text-2xl font-bold text-white">Crear cuenta</h1>
+      <p class="text-sm text-purple-200/60 mt-1">Únete y empieza a crear tus propias salas</p>
+    </div>
+
+    <form action="#" method="POST" class="space-y-4">
+      
+      <!-- Nombre de usuario -->
+      <div>
+        <label for="username" class="block text-sm font-medium text-purple-100 mb-1.5">
+          Nombre de usuario
+        </label>
+        <input 
+          type="text" 
+          id="username" 
+          name="username" 
+          placeholder="Tu apodo en el juego"
+          required
+          class="w-full px-4 py-3 rounded-xl bg-[#0d081d]/80 border border-purple-400/20 text-white placeholder-purple-300/30 text-sm transition-all focus:outline-none focus:border-fuchsia-400 focus:ring-2 focus:ring-fuchsia-500/20"
+        >
+      </div>
+
+      <!-- Correo electrónico -->
+      <div>
+        <label for="email" class="block text-sm font-medium text-purple-100 mb-1.5">
+          Correo electrónico
+        </label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          placeholder="jugador@riftlobby.gg"
+          required
+          class="w-full px-4 py-3 rounded-xl bg-[#0d081d]/80 border border-purple-400/20 text-white placeholder-purple-300/30 text-sm transition-all focus:outline-none focus:border-fuchsia-400 focus:ring-2 focus:ring-fuchsia-500/20"
+        >
+      </div>
+
+      <!-- Contraseña -->
+      <div>
+        <label for="password" class="block text-sm font-medium text-purple-100 mb-1.5">
+          Contraseña
+        </label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password" 
+          placeholder="••••••••"
+          required
+          class="w-full px-4 py-3 rounded-xl bg-[#0d081d]/80 border border-purple-400/20 text-white placeholder-purple-300/30 text-sm transition-all focus:outline-none focus:border-fuchsia-400 focus:ring-2 focus:ring-fuchsia-500/20"
+        >
+      </div>
+
+      <!-- Confirmar contraseña -->
+      <div>
+        <label for="confirm-password" class="block text-sm font-medium text-purple-100 mb-1.5">
+          Confirmar contraseña
+        </label>
+        <input 
+          type="password" 
+          id="confirm-password" 
+          name="confirm-password" 
+          placeholder="••••••••"
+          required
+          class="w-full px-4 py-3 rounded-xl bg-[#0d081d]/80 border border-purple-400/20 text-white placeholder-purple-300/30 text-sm transition-all focus:outline-none focus:border-fuchsia-400 focus:ring-2 focus:ring-fuchsia-500/20"
+        >
+      </div>
+
+      <!-- Botón principal -->
+      <div class="pt-2">
+        <button 
+          type="submit" 
+          class="w-full bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 active:scale-[0.99] text-white font-semibold text-sm py-3.5 px-6 rounded-xl shadow-lg shadow-violet-600/25 transition-all duration-150 cursor-pointer"
+        >
+          Registrarse
+        </button>
+      </div>
+
+    </form>
+
+    <!-- Enlace a login -->
+    <p class="mt-6 text-center text-sm text-purple-200/70">
+      ¿Ya tienes una cuenta? 
+      <a href="../login.html" class="font-semibold text-fuchsia-300 hover:text-fuchsia-200 hover:underline transition-colors">
+        Inicia sesión
+      </a>
+    </p>
+
+  </main>
+  <a href="../lobby/menu.html">menu.html</a>
+</body>
+</html>

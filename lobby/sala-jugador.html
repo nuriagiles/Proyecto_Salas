@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RiftLobby - Sala (Jugador)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-[#0b0618] bg-[radial-gradient(circle_at_50%_0%,rgba(126,34,206,0.22)_0%,rgba(11,6,24,1)_70%)] font-['Plus_Jakarta_Sans',sans-serif] text-slate-100 antialiased overflow-hidden select-none">
+
+  <!-- Contenedor principal a pantalla completa -->
+  <div id="room-container" data-role="player" class="relative w-full h-screen p-5 sm:p-8 flex flex-col justify-between">
+
+    <!-- ========================================================================= -->
+    <!-- ZONA SUPERIOR: Botón Salir (Izquierda) + Lista de Jugadores (Derecha)     -->
+    <!-- ========================================================================= -->
+    <header class="relative z-20 flex items-start justify-between gap-4 pointer-events-none">
+
+      <!-- 1. ESQUINA SUPERIOR IZQUIERDA: Botón Salir de la sala -->
+      <div class="pointer-events-auto">
+        <label 
+          for="toggle-leave-room"
+          title="Salir de la sala"
+          class="group flex items-center gap-3 p-3.5 sm:px-4 sm:py-3.5 rounded-2xl bg-[#130c26]/95 hover:bg-rose-500/15 backdrop-blur-md border border-purple-500/25 hover:border-rose-500/45 text-purple-200 hover:text-rose-300 shadow-2xl shadow-black/60 transition-all cursor-pointer"
+        >
+          <svg class="w-6 h-6 text-rose-400 group-hover:-translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span class="hidden sm:inline text-sm font-bold tracking-tight">Salir</span>
+        </label>
+      </div>
+
+      <!-- 2. ESQUINA SUPERIOR DERECHA: Lista de jugadores en la sala -->
+      <aside 
+        id="room-players-list" 
+        aria-label="Jugadores en la sala"
+        class="pointer-events-auto w-64 sm:w-72 flex flex-col items-end gap-2.5"
+      >
+        
+        <!-- JUGADOR 1: HOST (Tarjeta destacada con corona sobre el avatar) -->
+        <div 
+          data-player-id="482910" 
+          data-is-host="true"
+          class="w-full bg-[#160e2e]/95 backdrop-blur-md border border-fuchsia-400/45 rounded-2xl p-3 shadow-xl shadow-black/60 flex items-center gap-3.5 transition-all"
+        >
+          <div class="relative shrink-0">
+            <!-- Corona dorada encima del avatar -->
+            <svg 
+              class="w-5 h-5 text-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.65)] absolute -top-3.5 left-1/2 -translate-x-1/2 -rotate-6" 
+              viewBox="0 0 24 24" 
+              fill="currentColor"
+            >
+              <path d="M2 19h20v2H2v-2zm1.15-11.05L7 11l5-7 5 7 3.85-3.05L19 17H5l-1.85-9.05z"/>
+            </svg>
+
+            <!-- Avatar circular del Host -->
+            <div class="w-12 h-12 rounded-full p-0.5 bg-gradient-to-tr from-amber-400 via-fuchsia-500 to-violet-600">
+              <div class="w-full h-full rounded-full bg-[#130c26] flex items-center justify-center text-sm font-bold text-white">
+                K
+              </div>
+            </div>
+          </div>
+
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <p class="text-sm font-bold text-white truncate" data-field="player-name">Kairo_99</p>
+              <span class="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/35 text-[9px] font-bold uppercase tracking-wider text-amber-300 shrink-0">
+                Host
+              </span>
+            </div>
+            <p class="text-[11px] text-emerald-400 font-medium truncate">Listo • En sala</p>
+          </div>
+        </div>
+
+        <!-- JUGADOR 2: Usuario actual (Jugador invitado) -->
+        <div 
+          data-player-id="120391" 
+          data-is-host="false"
+          class="w-[90%] bg-[#130c26]/90 backdrop-blur-md border border-purple-500/20 rounded-2xl p-2.5 shadow-lg shadow-black/50 flex items-center gap-3 transition-all"
+        >
+          <div class="w-10 h-10 rounded-full bg-violet-600/30 border border-violet-400/35 flex items-center justify-center text-xs font-bold text-violet-200 shrink-0">
+            U
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <p class="text-xs sm:text-sm font-bold text-white truncate" data-field="player-name">user120391</p>
+              <span class="text-[10px] text-fuchsia-300 font-semibold shrink-0">(Tú)</span>
+            </div>
+            <p class="text-[11px] text-purple-200/60 truncate">Conectado</p>
+          </div>
+        </div>
+
+        <!-- JUGADOR 3: Otro invitado -->
+        <div 
+          data-player-id="739104" 
+          data-is-host="false"
+          class="w-[90%] bg-[#130c26]/90 backdrop-blur-md border border-purple-500/20 rounded-2xl p-2.5 shadow-lg shadow-black/50 flex items-center gap-3 transition-all"
+        >
+          <div class="w-10 h-10 rounded-full bg-cyan-600/30 border border-cyan-400/35 flex items-center justify-center text-xs font-bold text-cyan-200 shrink-0">
+            N
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-xs sm:text-sm font-bold text-white truncate" data-field="player-name">NovaVoid</p>
+            <p class="text-[11px] text-purple-200/60 truncate">Conectado</p>
+          </div>
+        </div>
+
+      </aside>
+    </header>
+
+    <!-- ========================================================================= -->
+    <!-- ÁREA CENTRAL: Espacio limpio de la sala (preparado para juego / lobby)    -->
+    <!-- ========================================================================= -->
+    <main id="room-stage" class="flex-1 flex items-center justify-center pointer-events-none">
+      <div id="room-center-slot" class="text-center opacity-40">
+        <span class="px-3.5 py-1.5 rounded-full bg-[#130c26]/80 border border-purple-500/20 font-mono text-xs text-purple-200/75">
+          Sala #RF-8492 • Esperando al anfitrión
+        </span>
+      </div>
+    </main>
+
+    <!-- ========================================================================= -->
+    <!-- ZONA INFERIOR: Rueda de configuración de sonido (Izquierda)               -->
+    <!-- ========================================================================= -->
+    <footer class="relative z-20 flex items-end justify-start gap-4 pointer-events-none">
+
+      <!-- ESQUINA INFERIOR IZQUIERDA: Rueda de configuración de sonido -->
+      <div class="pointer-events-auto">
+        <label 
+          for="toggle-sound-settings"
+          title="Configurar sonido"
+          class="group flex items-center justify-center w-14 h-14 rounded-2xl bg-[#130c26]/95 hover:bg-[#1d1338] backdrop-blur-md border border-purple-500/25 hover:border-fuchsia-400/50 text-purple-200 hover:text-white shadow-2xl shadow-black/60 transition-all cursor-pointer"
+        >
+          <svg class="w-6 h-6 group-hover:rotate-45 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </label>
+      </div>
+
+    </footer>
+
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 1: CONFIGURACIÓN DE SONIDO (Desde la rueda inferior izquierda)      -->
+  <!-- ========================================================================= -->
+  <div>
+    <input type="checkbox" id="toggle-sound-settings" class="sr-only peer">
+    <div id="modal-sound-settings" class="fixed inset-0 z-50 hidden peer-checked:flex items-center justify-center p-4 sm:p-6">
+      <label for="toggle-sound-settings" class="fixed inset-0 bg-black/75 backdrop-blur-sm cursor-pointer"></label>
+
+      <div class="relative z-10 w-full max-w-md bg-[#130c26] border border-purple-500/30 rounded-[28px] shadow-[0_0_60px_rgba(0,0,0,0.9)] overflow-hidden">
+        <div class="px-6 py-5 border-b border-purple-500/15 bg-[#181030]/90 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-violet-600 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-violet-600/25">
+              <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-lg font-bold text-white">Ajustes de sonido</h2>
+              <p class="text-xs text-purple-200/60">Controla el volumen y el micrófono en la sala</p>
+            </div>
+          </div>
+
+          <label for="toggle-sound-settings" title="Cerrar" class="p-2 rounded-xl bg-[#231845] hover:bg-rose-500/20 text-purple-200 hover:text-rose-300 border border-purple-400/15 transition-colors cursor-pointer">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </label>
+        </div>
+
+        <div class="p-6 space-y-5">
+          <div>
+            <div class="flex justify-between text-xs sm:text-sm font-semibold text-white mb-2">
+              <label for="range-master-volume">Volumen general</label>
+              <span id="label-master-volume" class="font-mono text-fuchsia-300">80%</span>
+            </div>
+            <input type="range" id="range-master-volume" min="0" max="100" value="80" class="w-full accent-fuchsia-500 cursor-pointer">
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs sm:text-sm font-semibold text-white mb-2">
+              <label for="range-sfx-volume">Efectos de sonido (SFX)</label>
+              <span id="label-sfx-volume" class="font-mono text-fuchsia-300">65%</span>
+            </div>
+            <input type="range" id="range-sfx-volume" min="0" max="100" value="65" class="w-full accent-fuchsia-500 cursor-pointer">
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs sm:text-sm font-semibold text-white mb-2">
+              <label for="range-voice-volume">Chat de voz de jugadores</label>
+              <span id="label-voice-volume" class="font-mono text-fuchsia-300">100%</span>
+            </div>
+            <input type="range" id="range-voice-volume" min="0" max="100" value="100" class="w-full accent-fuchsia-500 cursor-pointer">
+          </div>
+
+          <label class="flex items-center justify-between gap-4 pt-2 border-t border-purple-500/15 cursor-pointer">
+            <div>
+              <p class="text-sm font-semibold text-white">Silenciar mi micrófono</p>
+              <p class="text-xs text-purple-200/60">Desactiva la entrada de audio en esta sala</p>
+            </div>
+            <input type="checkbox" id="checkbox-mute-mic" class="w-4 h-4 accent-fuchsia-500 rounded cursor-pointer">
+          </label>
+
+          <div class="pt-2 flex justify-end">
+            <label for="toggle-sound-settings" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-violet-600/25 transition-all cursor-pointer">
+              Listo
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 2: CONFIRMACIÓN PARA SALIR DE LA SALA (Botón superior izquierdo)    -->
+  <!-- ========================================================================= -->
+  <div>
+    <input type="checkbox" id="toggle-leave-room" class="sr-only peer">
+    <div id="modal-leave-room" class="fixed inset-0 z-50 hidden peer-checked:flex items-center justify-center p-4 sm:p-6">
+      <label for="toggle-leave-room" class="fixed inset-0 bg-black/75 backdrop-blur-sm cursor-pointer"></label>
+
+      <div class="relative z-10 w-full max-w-md bg-[#130c26] border border-rose-500/35 rounded-[28px] shadow-[0_0_60px_rgba(0,0,0,0.9)] overflow-hidden">
+        <div class="px-6 py-5 border-b border-purple-500/15 bg-[#181030]/90 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-500/35 flex items-center justify-center text-rose-400">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-lg font-bold text-white">¿Salir de la sala?</h2>
+              <p class="text-xs text-purple-200/60">Volverás al menú principal de salas</p>
+            </div>
+          </div>
+
+          <label for="toggle-leave-room" title="Cerrar" class="p-2 rounded-xl bg-[#231845] hover:bg-rose-500/20 text-purple-200 hover:text-rose-300 border border-purple-400/15 transition-colors cursor-pointer">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </label>
+        </div>
+
+        <div class="p-6 space-y-5">
+          <p class="text-sm text-purple-100/85 leading-relaxed">
+            ¿Estás seguro de que quieres abandonar la sala? Si es privada necesitarás volver a introducir el código o enlace para regresar.
+          </p>
+
+          <div class="flex items-center justify-end gap-2.5">
+            <label 
+              for="toggle-leave-room" 
+              class="px-5 py-2.5 rounded-xl bg-[#231845] hover:bg-[#2d2057] text-purple-100 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+            >
+              Quedarme
+            </label>
+            <a 
+              href="menu.html"
+              id="btn-confirm-leave"
+              data-action="leave-room"
+              class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-rose-600/25 transition-all"
+            >
+              Sí, salir de la sala
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
